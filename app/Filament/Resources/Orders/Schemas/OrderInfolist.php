@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Orders\Schemas;
 
+use App\Enums\ShapeType;
 use App\Services\SvgGeneratorService;
 use Filament\Infolists\Components\ColorEntry;
 use Filament\Infolists\Components\TextEntry;
@@ -45,6 +46,9 @@ class OrderInfolist
                                 TextEntry::make('spaModel.name')
                                     ->label('Spa Model')
                                     ->columnSpanFull(),
+                                TextEntry::make('spaModel.shape_type')
+                                    ->label('Shape Type')
+                                    ->badge(),
                                 TextEntry::make('quantity')
                                     ->label('Quantity'),
                                 TextEntry::make('foam_thickness')
@@ -57,8 +61,8 @@ class OrderInfolist
                                 TextEntry::make('status')
                                     ->badge(),
                             ]),
-                        Section::make('Cover Preview')
-                            ->icon('heroicon-o-eye')
+                        Section::make('Dynamic SVG Preview')
+                            ->icon('heroicon-o-sparkles')
                             ->columnSpan([
                                 'default' => 1,
                                 'lg' => 1,
@@ -67,20 +71,36 @@ class OrderInfolist
                                 ViewEntry::make('cover_preview')
                                     ->hiddenLabel()
                                     ->view('filament.infolists.entries.order-cover-preview')
-                                    ->state(fn ($record): array => [
-                                        'svg' => app(SvgGeneratorService::class)->generate(
-                                            $record->spaModel->width,
-                                            $record->spaModel->height,
-                                            $record->spaModel->corner_radius,
-                                            $record->color,
-                                        ),
-                                        'width' => $record->spaModel->width,
-                                        'height' => $record->spaModel->height,
-                                        'corner_radius' => $record->spaModel->corner_radius,
-                                        'color' => $record->color,
-                                    ]),
+                                    ->state(fn ($record): array => self::previewState($record)),
                             ]),
                     ]),
             ]);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function previewState(mixed $record): array
+    {
+        $spaModel = $record->spaModel;
+        $shapeType = $spaModel->shape_type?->value ?? ShapeType::Rectangle->value;
+        $cornerRadius = $shapeType === ShapeType::RoundedRectangle->value
+            ? $spaModel->corner_radius
+            : 0;
+
+        return [
+            'svg' => app(SvgGeneratorService::class)->generate(
+                $spaModel->width,
+                $spaModel->height,
+                $cornerRadius,
+                $record->color,
+                $shapeType,
+            ),
+            'width' => $spaModel->width,
+            'height' => $spaModel->height,
+            'corner_radius' => $cornerRadius,
+            'color' => $record->color,
+            'shape_type' => $shapeType,
+        ];
     }
 }

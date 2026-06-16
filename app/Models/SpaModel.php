@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\ShapeType;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -16,6 +17,7 @@ class SpaModel extends Model
         'width',
         'height',
         'corner_radius',
+        'shape_type',
         'hinge_position',
         'color',
         'description',
@@ -27,6 +29,7 @@ class SpaModel extends Model
             'width' => 'integer',
             'height' => 'integer',
             'corner_radius' => 'integer',
+            'shape_type' => ShapeType::class,
         ];
     }
 

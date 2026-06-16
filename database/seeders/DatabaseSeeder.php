@@ -3,9 +3,11 @@
 namespace Database\Seeders;
 
 use App\Enums\OrderStatus;
+use App\Enums\ShapeType;
 use App\Models\Customer;
 use App\Models\Order;
 use App\Models\SpaModel;
+use App\Models\SvgDesign;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -19,6 +21,17 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Admin User',
                 'password' => Hash::make('password'),
+            ],
+        );
+
+        SvgDesign::query()->updateOrCreate(
+            ['name' => 'Default Rectangle'],
+            [
+                'width' => 84,
+                'height' => 96,
+                'corner_radius' => 8,
+                'color' => '#1e293b',
+                'shape_type' => ShapeType::Rectangle,
             ],
         );
 
