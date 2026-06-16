@@ -30,6 +30,7 @@
     <h2>Spa Model Information</h2>
     <table>
         <tr><th>Model</th><td>{{ $spaModel->name }}</td></tr>
+        <tr><th>Shape Type</th><td>{{ $spaModel->shape_type?->getLabel() ?? 'Rectangle' }}</td></tr>
         <tr><th>Width</th><td>{{ $spaModel->width }} in</td></tr>
         <tr><th>Height</th><td>{{ $spaModel->height }} in</td></tr>
         <tr><th>Corner Radius</th><td>{{ $spaModel->corner_radius }} in</td></tr>

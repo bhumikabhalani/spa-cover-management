@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\SpaModels\Tables;
 
+use App\Enums\ShapeType;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
@@ -28,6 +29,10 @@ class SpaModelsTable
                     ->label('H')
                     ->suffix(' in')
                     ->sortable(),
+                TextColumn::make('shape_type')
+                    ->label('Shape')
+                    ->badge()
+                    ->sortable(),
                 TextColumn::make('corner_radius')
                     ->label('Radius')
                     ->suffix(' in')
@@ -42,6 +47,8 @@ class SpaModelsTable
                     ->sortable(),
             ])
             ->filters([
+                SelectFilter::make('shape_type')
+                    ->options(ShapeType::class),
                 SelectFilter::make('hinge_position')
                     ->options(fn (): array => \App\Models\SpaModel::query()
                         ->whereNotNull('hinge_position')

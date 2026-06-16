@@ -9,17 +9,23 @@
 
     <dl class="spa-cover-preview__dimensions">
         <div>
+            <dt>Shape</dt>
+            <dd>{{ str($state['shape_type'] ?? 'rectangle')->replace('_', ' ')->title() }}</dd>
+        </div>
+        <div>
             <dt>Width</dt>
-            <dd>{{ $state['width'] ?? '—' }} in</dd>
+            <dd>{{ $state['width'] ?? '—' }}</dd>
         </div>
         <div>
             <dt>Height</dt>
-            <dd>{{ $state['height'] ?? '—' }} in</dd>
+            <dd>{{ $state['height'] ?? '—' }}</dd>
         </div>
-        <div>
-            <dt>Radius</dt>
-            <dd>{{ $state['corner_radius'] ?? '—' }} in</dd>
-        </div>
+        @if (($state['shape_type'] ?? '') === 'rounded_rectangle')
+            <div>
+                <dt>Radius</dt>
+                <dd>{{ $state['corner_radius'] ?? '—' }}</dd>
+            </div>
+        @endif
     </dl>
 
     <p class="spa-cover-preview__color">
@@ -71,7 +77,7 @@
     .spa-cover-preview__dimensions {
         display: grid;
         width: 100%;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr));
         gap: 0.75rem;
         text-align: center;
     }

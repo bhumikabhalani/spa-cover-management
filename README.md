@@ -10,6 +10,7 @@ Internal management system for a spa cover manufacturing company, built with **L
 - **Order Management** — Customer/spa model relationships, status badges, SVG preview, PDF quotes
 - **Dashboard Widgets** — Stats for customers and orders by status
 - **Cover Preview** — Live SVG preview page with real-time updates
+- **Dynamic SVG Preview** — Shape types (rectangle, rounded rectangle, circle), database persistence, SVG/PNG export
 - **PDF Quotes** — Downloadable quotes via DomPDF
 
 ## Requirements
@@ -84,6 +85,10 @@ Generates SVG spa cover previews using dynamic width, height, corner radius, and
 ### QuotePdfService
 
 Generates PDF quotes containing customer info, spa model details, order data, and SVG preview.
+
+### SvgGeneratorService / SvgExportService
+
+Dynamically generates SVG markup from width, height, corner radius, color, and shape type. Supports rectangle, rounded rectangle, and circle shapes. `SvgExportService` handles SVG and PNG downloads.
 
 ## Testing
 

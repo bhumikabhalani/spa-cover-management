@@ -2,10 +2,13 @@
 
 namespace App\Filament\Resources\SpaModels\Schemas;
 
+use App\Enums\ShapeType;
 use Filament\Forms\Components\ColorPicker;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 
 class SpaModelForm
@@ -33,10 +36,17 @@ class SpaModelForm
                             ->suffix('in'),
                         TextInput::make('corner_radius')
                             ->numeric()
-                            ->required()
                             ->minValue(0)
                             ->default(0)
-                            ->suffix('in'),
+                            ->suffix('in')
+                            ->visible(fn (Get $get): bool => ShapeType::toValue($get('shape_type')) === ShapeType::RoundedRectangle->value)
+                            ->dehydrated(fn (Get $get): bool => ShapeType::toValue($get('shape_type')) === ShapeType::RoundedRectangle->value),
+                        Select::make('shape_type')
+                            ->label('Shape Type')
+                            ->options(ShapeType::class)
+                            ->default(ShapeType::Rectangle)
+                            ->required()
+                            ->live(),
                         TextInput::make('hinge_position')
                             ->maxLength(255),
                         ColorPicker::make('color')

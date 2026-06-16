@@ -23,11 +23,15 @@ class QuotePdfService
         $order->load(['customer', 'spaModel']);
 
         $spaModel = $order->spaModel;
+        $shapeType = $spaModel->shape_type?->value ?? 'rectangle';
+        $cornerRadius = $shapeType === 'rounded_rectangle' ? $spaModel->corner_radius : 0;
+
         $svg = $this->svgGenerator->generate(
             $spaModel->width,
             $spaModel->height,
-            $spaModel->corner_radius,
+            $cornerRadius,
             $order->color,
+            $shapeType,
         );
 
         $pdf = Pdf::loadView('pdf.quote', [

@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\ShapeType;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreSpaModelRequest extends FormRequest
 {
@@ -20,9 +22,10 @@ class StoreSpaModelRequest extends FormRequest
             'name' => ['required', 'string', 'max:255'],
             'width' => ['required', 'integer', 'min:1', 'max:10000'],
             'height' => ['required', 'integer', 'min:1', 'max:10000'],
-            'corner_radius' => ['required', 'integer', 'min:0', 'max:5000'],
+            'corner_radius' => ['nullable', 'integer', 'min:0', 'max:5000'],
             'hinge_position' => ['nullable', 'string', 'max:255'],
             'color' => ['required', 'string', 'max:50'],
+            'shape_type' => ['required', Rule::enum(ShapeType::class)],
             'description' => ['nullable', 'string'],
         ];
     }
